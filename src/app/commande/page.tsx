@@ -6,16 +6,67 @@ import Icon from "@/components/Icon";
 import { useCart } from "@/components/CartProvider";
 import { money } from "@/lib/format";
 
-const zones = [
-  { id: "dakar", label: "Dakar", fee: 0 },
-  { id: "banlieue", label: "Banlieue (Pikine, Guediawaye, Rufisque)", fee: 2 },
-  { id: "regions", label: "Autres regions", fee: 5 },
+type Mode = "local" | "international";
+
+const zones: { id: string; label: string; fee: number; mode: Mode }[] = [
+  { id: "dakar", label: "Dakar", fee: 0, mode: "local" },
+  {
+    id: "banlieue",
+    label: "Banlieue (Pikine, Guediawaye, Rufisque)",
+    fee: 2,
+    mode: "local",
+  },
+  { id: "regions", label: "Autres regions du Senegal", fee: 5, mode: "local" },
+  {
+    id: "diaspora",
+    label: "Livraison au Senegal par un proche (client a l'etranger)",
+    fee: 0,
+    mode: "local",
+  },
+  {
+    id: "international",
+    label: "Livraison a l'etranger (hors Senegal)",
+    fee: 20,
+    mode: "international",
+  },
 ];
 
-const payments = [
-  { id: "wave", label: "Wave", note: "Paiement instantane depuis votre telephone" },
-  { id: "orange", label: "Orange Money", note: "Validation par code USSD" },
-  { id: "cash", label: "Paiement a la livraison", note: "Especes au livreur" },
+const payments: {
+  id: string;
+  label: string;
+  note: string;
+  mode: Mode;
+}[] = [
+  {
+    id: "card",
+    label: "Carte bancaire (Visa / Mastercard)",
+    note: "Paiement international securise",
+    mode: "international",
+  },
+  {
+    id: "paypal",
+    label: "PayPal",
+    note: "Compte PayPal ou carte via PayPal",
+    mode: "international",
+  },
+  {
+    id: "wave",
+    label: "Wave",
+    note: "Paiement instantane depuis votre telephone",
+    mode: "local",
+  },
+  {
+    id: "orange",
+    label: "Orange Money",
+    note: "Validation par code USSD",
+    mode: "local",
+  },
+  {
+    id: "cash",
+    label: "Paiement a la livraison",
+    note: "Especes au livreur",
+    mode: "local",
+  },
 ];
 
 export default function CheckoutPage() {
@@ -24,8 +75,13 @@ export default function CheckoutPage() {
   const [payment, setPayment] = useState("wave");
   const [sent, setSent] = useState(false);
 
-  const zoneFee = zones.find((entry) => entry.id === zone)?.fee ?? 0;
-  const grandTotal = total + zoneFee;
+  const selectedZone = zones.find((entry) => entry.id === zone) ?? zones[0];
+  const available = payments.filter((entry) => entry.mode === selectedZone.mode);
+  const activePayment = available.some((entry) => entry.id === payment)
+    ? payment
+    : available[0].id;
+
+  const grandTotal = total + selectedZone.fee;
 
   if (count === 0 && !sent) {
     return (
@@ -45,7 +101,7 @@ export default function CheckoutPage() {
         <h1 className="mt-4 font-display text-2xl">Commande enregistree</h1>
         <p className="mt-2 text-sm text-muted">
           Nous vous contactons pour confirmer la livraison et le paiement (
-          {payments.find((entry) => entry.id === payment)?.label}).
+          {available.find((entry) => entry.id === activePayment)?.label}).
         </p>
         <Link href="/" className="btn-primary mt-6">
           Continuer mes achats
@@ -72,9 +128,10 @@ export default function CheckoutPage() {
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <input required placeholder="Prenom" className="rounded-xl border border-line px-4 py-3 text-sm" />
               <input required placeholder="Nom" className="rounded-xl border border-line px-4 py-3 text-sm" />
-              <input required type="tel" placeholder="Telephone (ex. 77 123 45 67)" className="rounded-xl border border-line px-4 py-3 text-sm sm:col-span-2" />
+              <input required type="tel" placeholder="Telephone (avec indicatif si a l'etranger)" className="rounded-xl border border-line px-4 py-3 text-sm sm:col-span-2" />
               <input required type="email" placeholder="Email" className="rounded-xl border border-line px-4 py-3 text-sm sm:col-span-2" />
               <input required placeholder="Adresse de livraison" className="rounded-xl border border-line px-4 py-3 text-sm sm:col-span-2" />
+              <input placeholder="Pays" className="rounded-xl border border-line px-4 py-3 text-sm sm:col-span-2" />
             </div>
           </fieldset>
 
@@ -105,8 +162,13 @@ export default function CheckoutPage() {
 
           <fieldset className="rounded-2xl border border-line p-5">
             <legend className="px-2 font-display text-lg">Paiement</legend>
+            <p className="mt-1 text-xs text-muted">
+              {selectedZone.mode === "international"
+                ? "Livraison hors Senegal : paiement par carte bancaire ou PayPal."
+                : "Livraison au Senegal : paiement par Wave, Orange Money ou a la livraison."}
+            </p>
             <div className="mt-3 space-y-2">
-              {payments.map((entry) => (
+              {available.map((entry) => (
                 <label
                   key={entry.id}
                   className="flex cursor-pointer items-start gap-3 rounded-xl border border-line px-4 py-3 text-sm has-[:checked]:border-brand has-[:checked]:bg-brand-light"
@@ -115,7 +177,7 @@ export default function CheckoutPage() {
                     type="radio"
                     name="payment"
                     value={entry.id}
-                    checked={payment === entry.id}
+                    checked={activePayment === entry.id}
                     onChange={() => setPayment(entry.id)}
                     className="mt-1 accent-brand"
                   />
@@ -150,7 +212,7 @@ export default function CheckoutPage() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Livraison</dt>
-              <dd className="font-semibold">{money(zoneFee)}</dd>
+              <dd className="font-semibold">{money(selectedZone.fee)}</dd>
             </div>
             <div className="flex justify-between text-base">
               <dt className="font-semibold">Total</dt>
@@ -160,6 +222,10 @@ export default function CheckoutPage() {
           <button type="submit" className="btn-primary mt-5 w-full">
             Valider la commande
           </button>
+          <p className="mt-3 flex items-start gap-2 text-xs text-muted">
+            <Icon name="lock" size={14} /> Aucun paiement n'est encore encaisse : le
+            tunnel est une demonstration, la commande est confirmee par telephone.
+          </p>
         </aside>
       </form>
     </div>
