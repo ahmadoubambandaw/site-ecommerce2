@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  --c-accent: #ff5a1f;
+  --c-accent-dark: #e14a12;
+  --c-accent-light: #fff3ec;
+  --c-promo: #ff5a1f;
+  --c-promo-ink: #ffffff;
+  --c-soft: #f5f1fb;
+}
+
+html[data-theme="violet"] {
+  --c-accent: #6d28d9;
+  --c-accent-dark: #5b21b6;
+  --c-accent-light: #f3ecff;
+  --c-promo: #4c1d95;
+  --c-promo-ink: #ffffff;
+  --c-soft: #f6f2ff;
+}
+
 html,
 body {
   padding: 0;
@@ -23,12 +41,28 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition;
   }
   .btn-primary {
-    @apply btn bg-brand text-white hover:bg-brand-dark;
+    @apply btn bg-brand text-white;
+  }
+  .btn-primary:hover {
+    background: var(--c-accent-dark);
   }
   .btn-ghost {
     @apply btn border border-line bg-white text-ink hover:border-ink/30;
   }
   .badge-off {
-    @apply inline-flex items-center rounded-md bg-brand px-1.5 py-0.5 text-[11px] font-bold text-white;
+    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white;
+    background: var(--c-accent);
+  }
+  .text-brand {
+    color: var(--c-accent);
+  }
+  .bg-brand {
+    background: var(--c-accent);
+  }
+  .border-brand {
+    border-color: var(--c-accent);
+  }
+  .bg-brand-light {
+    background: var(--c-accent-light);
   }
 }
