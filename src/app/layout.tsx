@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import CountdownBar from "@/components/CountdownBar";
 import Icon from "@/components/Icon";
+import ThemeScript from "@/components/ThemeScript";
 import { CartProvider } from "@/components/CartProvider";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -16,8 +17,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" data-theme="orange">
       <body className="font-sans">
+        <ThemeScript />
         <ThemeProvider>
           <FavoritesProvider>
             <CartProvider>

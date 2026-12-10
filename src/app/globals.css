@@ -2,22 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
+/* Couleurs par defaut : theme orange */
+:root,
+html[data-theme="orange"] {
   --c-accent: #ff5a1f;
   --c-accent-dark: #e14a12;
   --c-accent-light: #fff3ec;
   --c-promo: #ff5a1f;
   --c-promo-ink: #ffffff;
-  --c-soft: #f5f1fb;
 }
 
+/* Theme violet choisi par le bouton dans l'en-tete */
 html[data-theme="violet"] {
   --c-accent: #6d28d9;
   --c-accent-dark: #5b21b6;
   --c-accent-light: #f3ecff;
   --c-promo: #4c1d95;
   --c-promo-ink: #ffffff;
-  --c-soft: #f6f2ff;
 }
 
 html,
@@ -33,6 +34,35 @@ body {
   box-sizing: border-box;
 }
 
+/* Classes utilitaires : elles lisent les variables du theme actif */
+.bg-brand {
+  background-color: var(--c-accent);
+}
+.bg-brand-dark {
+  background-color: var(--c-accent-dark);
+}
+.bg-brand-light {
+  background-color: var(--c-accent-light);
+}
+.text-brand {
+  color: var(--c-accent);
+}
+.border-brand {
+  border-color: var(--c-accent);
+}
+.accent-brand {
+  accent-color: var(--c-accent);
+}
+.hover\:text-brand:hover {
+  color: var(--c-accent);
+}
+.hover\:border-brand:hover {
+  border-color: var(--c-accent);
+}
+.hover\:bg-brand-dark:hover {
+  background-color: var(--c-accent-dark);
+}
+
 @layer components {
   .container-page {
     @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6;
@@ -41,28 +71,23 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition;
   }
   .btn-primary {
-    @apply btn bg-brand text-white;
+    @apply btn;
+    background-color: var(--c-accent);
+    color: #ffffff;
   }
   .btn-primary:hover {
-    background: var(--c-accent-dark);
+    background-color: var(--c-accent-dark);
   }
   .btn-ghost {
-    @apply btn border border-line bg-white text-ink hover:border-ink/30;
+    @apply btn border border-line bg-white text-ink;
   }
-  .badge-off {
-    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white;
-    background: var(--c-accent);
-  }
-  .text-brand {
+  .btn-ghost:hover {
+    border-color: var(--c-accent);
     color: var(--c-accent);
   }
-  .bg-brand {
-    background: var(--c-accent);
-  }
-  .border-brand {
-    border-color: var(--c-accent);
-  }
-  .bg-brand-light {
-    background: var(--c-accent-light);
+  .badge-off {
+    @apply inline-flex items-center rounded-md px-1.5 py-0.5 text-[11px] font-bold;
+    background-color: var(--c-accent);
+    color: #ffffff;
   }
 }

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { themeList, useTheme } from "./ThemeProvider";
 
 export default function ThemeSwitch() {
-  const { theme, setTheme, toggle } = useTheme();
+  const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -32,7 +32,7 @@ export default function ThemeSwitch() {
         <>
           <button
             type="button"
-            aria-label="Fermer"
+            aria-label="Fermer le menu"
             onClick={() => setOpen(false)}
             className="fixed inset-0 z-40 cursor-default"
           />
@@ -61,16 +61,6 @@ export default function ThemeSwitch() {
                 {theme === entry.id && <span className="text-brand">✓</span>}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                toggle();
-                setOpen(false);
-              }}
-              className="mt-1 w-full rounded-xl border-t border-line px-3 py-2 text-left text-xs font-semibold text-muted hover:text-brand"
-            >
-              Alterner orange / violet
-            </button>
           </div>
         </>
       )}
