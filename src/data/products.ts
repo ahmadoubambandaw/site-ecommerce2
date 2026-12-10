@@ -13,7 +13,11 @@ export type Product = {
   description: string;
 };
 
-const img = (seed: string) => `https://picsum.photos/seed/${seed}/800/800`;
+/**
+ * Visuels produits locaux : les fichiers vivent dans public/products/.
+ * Remplacer un fichier suffit a changer la photo du produit.
+ */
+const img = (seed: string) => `/products/${seed}.jpg`;
 
 export const products: Product[] = [
   {
@@ -161,7 +165,7 @@ export const products: Product[] = [
     compareAt: 54.99,
     rating: 4.8,
     sold: 1900,
-    image: img("kinky-bundle"),
+    image: img("kinky-curly-bundle"),
     swatch: "#241a17",
     description:
       "Bundle cheveux Kinky Curly 100 % naturels, 3 meches incluses.",
@@ -176,7 +180,7 @@ export const products: Product[] = [
     compareAt: 59.99,
     rating: 4.9,
     sold: 1500,
-    image: img("straight-bundle"),
+    image: img("10a-straight-bundle"),
     swatch: "#1b1b1f",
     description:
       "Extension lisse qualite 10A, doublee, adaptee aux poses longues.",

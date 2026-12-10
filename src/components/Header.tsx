@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import Icon from "./Icon";
+import ThemeSwitch from "./ThemeSwitch";
 import { categories } from "@/data/products";
 import { useCart } from "./CartProvider";
 
@@ -81,12 +82,9 @@ export default function Header() {
               </span>
             )}
           </Link>
-          <Link
-            href="/promotions"
-            className="ml-1 hidden rounded-full bg-brand px-3 py-1.5 text-xs font-bold text-white sm:inline-block"
-          >
-            Free
-          </Link>
+          <div className="hidden sm:block">
+            <ThemeSwitch />
+          </div>
         </div>
       </div>
 
@@ -103,6 +101,10 @@ export default function Header() {
                 {category.label}
               </Link>
             ))}
+            <div className="col-span-2 flex items-center justify-between rounded-lg bg-lilac px-3 py-2">
+              <span className="text-xs font-semibold text-muted">Couleur du site</span>
+              <ThemeSwitch />
+            </div>
           </div>
         </div>
       )}
